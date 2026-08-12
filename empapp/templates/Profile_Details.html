@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+{% extends 'Employee_dash.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-img">
+        <i class="bi bi-person-circle"></i>
+    </div>
+
+    <h2 class="profile-title">
+        Employee Profile
+    </h2>
+
+
+    <table class="profile-table">
+
+        <tr>
+            <td>Employee ID</td>
+            <td>{{employee.emp_id}}</td>
+        </tr>
+
+        <tr>
+            <td>Name</td>
+            <td>{{employee.name}}</td>
+        </tr>
+
+        <tr>
+            <td>Email</td>
+            <td>{{employee.email}}</td>
+        </tr>
+
+        <tr>
+            <td>Mobile</td>
+            <td>{{employee.mobile}}</td>
+        </tr>
+
+        <tr>
+            <td>Department</td>
+            <td>{{employee.dept}}</td>
+        </tr>
+
+        <tr>
+            <td>Designation</td>
+            <td>{{employee.design}}</td>
+        </tr>
+
+    </table>
+
+</div>
+<style>
+.profile-container{
+    width:80%;
+    min-height:70vh;
+    margin:50px auto;
+    background:white;
+    padding:50px;
+    border-radius:15px;
+    box-shadow:0px 0px 15px #ccc;
+}
+
+.profile-title{
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:40px;
+    color:#333;
+}
+
+.profile-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.profile-table tr{
+    border-bottom:1px solid #ddd;
+}
+
+.profile-table td{
+    padding:18px;
+    font-size:18px;
+}
+
+.profile-table td:first-child{
+    font-weight:bold;
+    width:35%;
+    color:#555;
+}
+
+.profile-img{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.profile-img i{
+    font-size:90px;
+    color:#556B2F;
+}
+</style>
+</body>
+</html>
+{% endblock %}

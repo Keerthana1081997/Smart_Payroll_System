@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+{% extends 'Admin_dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="card">
+    <div class="card-body">
+        <h4>{{emp.name}} - Attendance Monthly</h4>
+        <table class="table table-bordered">
+            <tr>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Action</th>
+            </tr>
+
+            {% for i in attendance %}
+            <tr>
+                <td>{{i.month_name}}</td>
+                <td>{{i.year}}</td>
+                <td>
+                    <a href="{% url 'attendance_details' emp.emp_id i.month_number i.year %}"
+                    class="btn btn-primary">View</a>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}

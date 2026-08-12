@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+{% extends 'Employee_dash.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h3>My Leave Status</h3>
+    <table class="table table-bordered">
+        <tr>
+            <th>Leave Type</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+
+        {% for leave in leaves %}
+        <tr>
+            <td>{{leave.leave_type}}</td>
+            <td>{{leave.from_date}}</td>
+            <td>{{leave.to_date}}</td>
+            <td>{{leave.reason}}</td>
+            <td>
+                {% if leave.status == "Approved" %}
+                <span class="badge bg-success">Approved</span>
+                {% elif leave.status == "Rejected" %}
+                <span class="badge bg-danger">Rejected</span>
+                {% else %}
+                <span class="badge bg-warning">Pending</span>
+                {% endif %}
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5">No leave requests</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+</body>
+</html>
+{% endblock %}

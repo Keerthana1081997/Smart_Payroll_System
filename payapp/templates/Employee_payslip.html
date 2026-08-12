@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+{% extends 'Admin_dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h3 class="mb-4">Employee Payslip History</h3>
+    <table class="table table-bordered table-hover">
+        <thead class="table-primary">
+            <tr>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+        <tbody>
+        {% for pay in payslips %}
+            <tr>
+                <td>{{pay.month}}</td>
+                <td>{{pay.year}}</td>
+                <td>
+                    <a href="{% url 'view_payslip' pay.id %}"
+                       class="btn btn-success btn-sm">View</a>
+                </td>
+
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3" class="text-center">No Payslip Found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+{% endblock %}

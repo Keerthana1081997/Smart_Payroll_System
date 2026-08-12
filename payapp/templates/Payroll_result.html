@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+{% extends 'Admin_dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h3>Payroll - {{month}} {{year}}</h3>
+    <table class="table table-bordered table-hover">
+        <thead class="table-primary">
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Total Salary</th>
+                <th>Deduction</th>
+                <th>Net Pay</th>
+            </tr>
+        </thead>
+
+        <tbody>
+       {% for data in payroll_data %}
+<tr>
+    <td>{{data.employee.emp_id}}</td>
+    <td>{{data.employee.name}}</td>
+    <td>₹ {{data.employee.salary}}</td>
+    <td>₹ {{data.deduction}}</td>
+    <td>₹ {{data.net_salary}}</td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">No payroll data found</td>
+</tr>
+{% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+{% endblock %}

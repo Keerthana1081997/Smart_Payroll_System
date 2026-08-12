@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% extends 'Employee_dash.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Apply Leave</h4>
+        </div>
+
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Leave Type</label>
+                    <select name="leave_type" class="form-control" required>
+                        <option value="">Select Leave Type</option>
+                        <option value="Casual">Casual Leave</option>
+                        <option value="Sick">Sick Leave</option>
+                         <option value="Unpaid">Unpaid Leave</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">From Date</label>
+                    <input type="date" name="from_date" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">To Date</label>
+                    <input type="date" name="to_date" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Reason</label>
+                    <textarea name="reason" rows="4" class="form-control" placeholder="Enter reason for leave" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Apply Leave
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+{% endblock %}

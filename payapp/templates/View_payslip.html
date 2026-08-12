@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+{% extends 'Admin_dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="payslip">
+
+    <div class="header">
+        <h2>TEST CLINIC HEALTHCARE</h2>
+        <h3>
+            Salary Slip - {{payslip.month}} {{payslip.year}}
+        </h3>
+    </div>
+
+    <!-- Employee Details -->
+
+    <table class="details">
+
+        <tr>
+            <td>Employee ID</td>
+            <td>{{employee.emp_id}}</td>
+
+            <td>Month</td>
+            <td>{{payslip.month}}</td>
+        </tr>
+
+
+        <tr>
+            <td>Employee Name</td>
+            <td>{{employee.name}}</td>
+
+            <td>Year</td>
+            <td>{{payslip.year}}</td>
+        </tr>
+
+
+        <tr>
+            <td>Department</td>
+            <td>{{employee.dept}}</td>
+
+            <td>Designation</td>
+            <td>{{employee.design}}</td>
+        </tr>
+
+
+        <tr>
+            <td>Email</td>
+            <td>{{employee.email}}</td>
+
+            <td>Mobile</td>
+            <td>{{employee.mobile}}</td>
+        </tr>
+
+
+        <tr>
+            <td>Joining Date</td>
+            <td>{{employee.joining}}</td>
+
+            <td>Place</td>
+            <td>{{employee.place}}</td>
+        </tr>
+
+
+    </table>
+
+    <!-- Earnings and Deductions -->
+
+    <table class="salary">
+
+    <tr>
+        <th>EARNINGS</th>
+        <th>DEDUCTIONS</th>
+    </tr>
+
+    <tr>
+        <td>
+            Basic Salary :
+            ₹ {{payslip.basic_salary}}
+        </td>
+
+        <td>
+            PF Deduction :
+            ₹ {{pf_deduction}}
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            Working Days :
+            {{payslip.working_days}} Days
+        </td>
+
+        <td>
+            Absent Deduction :
+            ₹ {{deduction_amount}}
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            Present Days :
+            {{payslip.present_days}} Days
+        </td>
+
+        <td>
+            Total Deduction :
+            ₹ {{total_deduction}}
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            Leave Days :
+            {{payslip.leave_days}} Days
+        </td>
+
+        <td>
+            Payment Mode :
+            Bank Transfer
+        </td>
+    </tr>
+
+</table>
+
+    <!-- Salary Summary -->
+    <table class="summary">
+
+        <tr>
+            <td>
+                Gross Salary
+            </td>
+            <td>
+                ₹ {{gross_salary}}
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+                Total Deduction
+            </td>
+
+            <td>
+                ₹ {{total_deduction}}
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+                <b>Net Salary</b>
+            </td>
+
+
+            <td>
+                <b>
+                ₹ {{net_salary}}
+                </b>
+            </td>
+
+        </tr>
+
+    </table>
+
+    <div class="print-area">
+
+        <button onclick="printPayslip()" class="print-btn">
+            🖨 Print Payslip
+        </button>
+
+    </div>
+
+    <div class="signature">
+
+        <div>
+            Employee Signature
+        </div>
+
+        <div>
+            HR Signature
+        </div>
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+<style>
+
+
+.payslip{
+
+    width:800px;
+    margin:30px auto;
+    border:2px solid black;
+    padding:25px;
+    font-family:Arial,sans-serif;
+
+}
+
+
+
+.header{
+
+    text-align:center;
+    margin-bottom:30px;
+
+}
+
+
+
+.header h2{
+
+    font-size:26px;
+    margin:0;
+
+}
+
+
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:25px;
+
+}
+
+
+
+td,th{
+
+    border:1px solid black;
+    padding:10px;
+    font-size:14px;
+
+}
+
+
+
+th{
+
+    text-align:center;
+    background:#d9eaf7;
+
+}
+
+
+
+
+.details td:nth-child(1),
+.details td:nth-child(3){
+
+    font-weight:bold;
+    background:#f2f2f2;
+
+}
+
+
+
+
+.salary th{
+
+    background:#cfe8cf;
+
+}
+
+
+
+
+.summary td:first-child{
+
+    font-weight:bold;
+    background:#f2f2f2;
+
+}
+
+
+
+.summary td{
+
+    font-size:16px;
+
+}
+
+
+
+.print-area{
+
+    text-align:center;
+    margin-top:20px;
+
+}
+
+
+
+.print-btn{
+
+    background:#1976d2;
+    color:white;
+    padding:10px 25px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+
+}
+
+
+
+.signature{
+
+    display:flex;
+    justify-content:space-between;
+    margin-top:70px;
+    font-weight:bold;
+
+}
+
+
+
+
+
+@media print{
+
+
+.print-btn{
+
+    display:none;
+
+}
+
+
+.payslip{
+
+    width:100%;
+    margin:0;
+
+}
+
+
+}
+
+
+
+</style>
+
+
+
+
+
+<script>
+
+function printPayslip(){
+
+    window.print();
+
+}
+
+</script>
+
+
+
+</body>
+</html>
+{% endblock %}

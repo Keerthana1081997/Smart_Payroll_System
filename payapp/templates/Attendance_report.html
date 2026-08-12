@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+{% extends 'Admin_dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="report-container">
+
+    <h2>Attendance Report</h2>
+
+    <form method="GET" action="{% url 'view_report' %}">
+
+        <select name="month" required>
+
+            <option value="">Select Month</option>
+
+            {% for num,name in months %}
+            <option value="{{num}}">{{name}}</option>
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+            View Report
+        </button>
+
+    </form>
+
+</div>
+
+
+<style>
+
+.report-container{
+    width:60%;
+    margin:50px auto;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0px 0px 15px #ccc;
+    text-align:center;
+}
+
+.report-container h2{
+    margin-bottom:30px;
+}
+
+
+select{
+    width:250px;
+    padding:12px;
+    font-size:16px;
+    border-radius:5px;
+}
+
+
+button{
+    padding:12px 25px;
+    margin-left:10px;
+    background:#4682B4;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+
+button:hover{
+    background:#315f86;
+}
+
+</style>
+
+
+</body>
+</html>
+
+{% endblock %}

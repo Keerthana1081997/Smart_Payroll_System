@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+{% extends 'Employee_dash.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Today's Attendance</h4>
+        </div>
+
+        <div class="card-body text-center">
+
+            <h5>Welcome, {{employee.name}}</h5>
+            <p>{{today}}</p>
+            <hr>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {% if attendance.check_in %}
+                    <button class="btn btn-success btn-lg w-100" disabled>Checked In</button>
+                    <p class="mt-2"><strong>Time:</strong>{{attendance.check_in|time:"h:i A"}}</p>
+
+                    {% else %}
+                    <form method="POST" action="{% url 'check_in' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success btn-lg w-100">Check In</button>
+                    </form>
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    {% if attendance.check_out %}
+                        <button class="btn btn-danger btn-lg w-100" disabled>Checked Out</button>
+                        <p class="mt-2"><strong>Time:</strong>{{attendance.check_out|time:"h:i A"}}</p>
+
+                    {% elif attendance.check_in %}
+                    <form method="POST" action="{% url 'check_out' %}">
+                            {% csrf_token %}
+                            <button class="btn btn-danger btn-lg w-100">
+                                Check Out
+                            </button>
+                        </form>
+
+                    {% else %}
+                        <button class="btn btn-secondary btn-lg w-100" disabled>Check In First</button>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <table class="table table-bordered mt-3">
+
+                <tr>
+                    <th>Date</th>
+                    <td>{{today}}</td>
+                </tr>
+
+                <tr>
+                    <th>Check In</th>
+                    <td>{{attendance.check_in|default:"--"}}</td>
+                </tr>
+
+                <tr>
+                    <th>Check Out</th>
+                    <td>{{attendance.check_out|default:"--"}}</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>{{attendance.status|default:"Not Marked"}}</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>
+{% endblock %}
